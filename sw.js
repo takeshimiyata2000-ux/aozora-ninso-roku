@@ -1,4 +1,4 @@
-const CACHE_NAME = "aozora-ninso-roku-v1";
+const CACHE_NAME = "aozora-ninso-roku-v2";
 const APP_FILES = [
   "./",
   "./index.html",
