@@ -94,6 +94,13 @@
   .itembtn:active { transform: translateY(1px); }
   .record { font-size: 18px; font-weight: 900; color: #e8632a; letter-spacing: .1em; animation: pop 1s ease-in-out infinite; }
   @keyframes pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  #toTopBtn {
+    margin-top: 2px; padding: 9px 22px; border-radius: 999px;
+    border: 2px solid rgba(21,54,92,.3); background: rgba(255,255,255,.6);
+    font-family: inherit; font-size: 14px; font-weight: 800; color: #15365c;
+    cursor: pointer;
+  }
+  #toTopBtn:active { transform: translateY(1px); }
 </style>
 </head>
 <body>
@@ -135,6 +142,7 @@
     <div id="recordBadge" class="record hidden">★ ハイスコア更新！ ★</div>
     <div class="best">ハイスコア &nbsp;<span id="bestOver">0</span> &nbsp;pts</div>
     <button class="btn" id="retryBtn">もう一度（Space）</button>
+    <button id="toTopBtn">トップへ戻る（Esc）</button>
   </div>
 </div>
 
@@ -461,6 +469,7 @@ function myRule(api) {
     if (e.key === " " || e.key === "ArrowUp" || e.key === "w") {
       if (state === "playing") jump(); else startGame();
     }
+    if (e.key === "Escape" && state === "over") goToTop();
     if (e.key === "x" || e.key === "f") throwShuriken();
   });
   addEventListener("keyup", e => {
@@ -521,6 +530,13 @@ function myRule(api) {
   }
   document.getElementById("startBtn").addEventListener("click", startGame);
   document.getElementById("retryBtn").addEventListener("click", startGame);
+  function goToTop() {
+    state = "ready";
+    overScreen.classList.add("hidden"); hud.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+    showSettings();
+  }
+  document.getElementById("toTopBtn").addEventListener("click", goToTop);
 
   // ---------- particles ----------
   function spawnPuff(x, y, n, up) {
